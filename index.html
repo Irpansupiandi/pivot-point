@@ -120,6 +120,18 @@
   #pp-calc .formulas{grid-template-columns:minmax(0,1fr)}
 }
 
+#pp-calc .strat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#pp-calc .strat { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--surface-2); min-width: 0; }
+#pp-calc .strat-title { margin: 0 0 10px; padding: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.3; color: var(--ink); text-transform: none; border: 0; }
+#pp-calc .strat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+#pp-calc .strat-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0; padding: 0; font-size: 0.88rem; color: var(--ink); }
+#pp-calc .strat-list li::before { content: none; }
+@container (max-width: 640px){
+  #pp-calc .strat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 600px){
+  #pp-calc .strat-grid{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 <div id="pp-calc">
 <div class="wrap">
@@ -183,6 +195,26 @@
           <button type="button" id="ppc-pdf">Unduh PDF</button>
           <span class="copied" id="ppc-copied" role="status"></span>
         </div>
+      </section>
+      <section class="panel" aria-labelledby="ppc-h-strat">
+        <h3 class="ppc-h" id="ppc-h-strat">Strategi trading menggunakan Pivot Point</h3>
+        <div class="strat-grid">
+          <div class="strat">
+            <h3 class="strat-title">1. Pivot Bounce</h3>
+            <ul class="strat-list">
+              <li><span class="badge buy">BUY</span><span>Buy saat harga dekati Pivot Point (PP). Stop loss di bawah support.</span></li>
+              <li><span class="badge sell">SELL</span><span>Sell saat harga dekati Pivot Point (PP). Stop loss di atas resistance.</span></li>
+            </ul>
+          </div>
+          <div class="strat">
+            <h3 class="strat-title">2. Pivot Breakout</h3>
+            <ul class="strat-list">
+              <li><span class="badge sell">SELL on breakout pivot</span><span>Harga turun dan tembus Pivot Point (PP): sinyal SELL. Stop loss di atas resistance.</span></li>
+              <li><span class="badge buy">BUY on breakout pivot</span><span>Harga naik dan tembus Pivot Point (PP): sinyal BUY. Stop loss di bawah support.</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="note" style="margin-top:12px">Level support dan resistance terdekat bisa dilihat di tabel di atas.</p>
       </section>
       <section class="panel">
         <details>
